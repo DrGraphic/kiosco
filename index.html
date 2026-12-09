@@ -344,9 +344,9 @@ footer{background:#2b1c1e;color:#cbb9a8;font-size:13px;text-align:center;padding
 .hv .hvph{display:block;width:100%;height:100%;object-fit:cover}
 
 /* scroll reveal: package bounce */
-.rv{opacity:0;translate:0 46px;rotate:var(--rr,-2.5deg);scale:.94}
+.rv{opacity:0;translate:0 23px;rotate:var(--rr,-1.25deg);scale:.97}
 .rv.in{animation:pkdrop .85s cubic-bezier(.2,.9,.3,1.1) var(--rd,0ms) both}
-@keyframes pkdrop{0%{opacity:0;translate:0 46px;rotate:var(--rr,-2.5deg);scale:.94}45%{opacity:1;translate:0 -11px;rotate:calc(var(--rr,-2.5deg) * -.45);scale:1.02}72%{translate:0 4px;rotate:calc(var(--rr,-2.5deg) * .18);scale:.995}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+@keyframes pkdrop{0%{opacity:0;translate:0 23px;rotate:var(--rr,-1.25deg);scale:.97}45%{opacity:1;translate:0 -5.5px;rotate:calc(var(--rr,-1.25deg) * -.45);scale:1.01}72%{translate:0 2px;rotate:calc(var(--rr,-1.25deg) * .18);scale:.9975}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;translate:none;rotate:none;scale:none}.rv.in{animation:none}}
 </style>
 </head>
@@ -708,7 +708,7 @@ const run=()=>{const els=new Set();
  const box=['facts','grid','contact'];
  document.querySelectorAll('section.band .wrap > *, section.close > *, .pad .ptxt, .facts > *, #cards > *, .aboutr > *').forEach(el=>{
   if(el.matches('.words,script,style,.facts,.grid,.contact,.aboutr')||el.closest('header'))return;els.add(el)});
- let n=0;els.forEach(el=>{el.classList.add('rv');el.style.setProperty('--rr',(n++%2?2.5:-2.5)+'deg')});
+ let n=0;els.forEach(el=>{el.classList.add('rv');el.style.setProperty('--rr',(n++%2?1.25:-1.25)+'deg')});
  const io=new IntersectionObserver(es=>{let i=0;es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{const el=e.target;el.style.setProperty('--rd',Math.min(i++,5)*90+'ms');el.classList.add('in');io.unobserve(el);
   el.addEventListener('animationend',function f(ev){if(ev.target!==el)return;el.classList.remove('rv','in');el.style.removeProperty('--rd');el.style.removeProperty('--rr');el.removeEventListener('animationend',f)})})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  els.forEach(el=>io.observe(el))};
