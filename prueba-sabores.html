@@ -405,12 +405,15 @@ footer{background:#2b1c1e;color:#cbb9a8;font-size:13px;text-align:center;padding
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 .flv.moved .flv-cue{opacity:0}
 @media (max-width:700px){
- .flv.on .fl-word{top:30%}
- .flv.on .fl-pack{top:44%;height:min(44svh,420px);max-width:78vw}
- .flv.on .fl-info{left:18px;right:18px;bottom:clamp(22px,5svh,40px);max-width:none;text-align:center}
+ .flv.on .flv-top{padding:12px 16px}
+ .flv.on .fl-word{top:21%}
+ .flv.on .fl-pack{top:46%;height:min(38svh,400px);max-width:72vw}
+ .flv.on .fl-info{left:16px;right:16px;bottom:max(78px,10svh);max-width:none;text-align:center}
  .flv.on .fl-chips{justify-content:center}
- .flv.on .flv-dots{flex-direction:row;right:auto;left:50%;top:auto;bottom:auto;top:calc(44% + min(22svh,210px) + 14px);transform:translateX(-50%)}
+ .flv.on .flv-dots{right:10px;top:46%;gap:8px}
+ .flv-dots button{width:11px;height:11px}
  .flv.on .flv-cue{display:none}
+ .flv.on .fl-info h2{font-size:28px}
  .flv.on .fl-info p{font-size:15px}
 }
 @media (prefers-reduced-motion: reduce){.flv-cue::after{animation:none}}
