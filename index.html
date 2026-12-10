@@ -90,6 +90,30 @@ border:3px solid #2b1c1e;transform:rotate(-12deg);padding:12px}
 .fact{background:var(--paper);border-radius:24px;padding:26px;border:2px solid var(--line)}
 .fact .n{font:400 44px/1 "Bowlby One",sans-serif;color:var(--pink)}
 .fact p{margin-top:10px}
+/* fact icons */
+.fact .ic{display:block;width:88px;height:88px;margin:-4px 0 14px -4px}
+.fact .ic *{vector-effect:non-scaling-stroke}
+.ic-fast .hand{transform-origin:40px 44px;animation:icspin 1.6s linear infinite}
+.ic-fast .cal{animation:icflip 3.2s ease-in-out infinite;transform-origin:40px 44px}
+.ic-fast .ln{stroke-dasharray:14 26;animation:icdash 1.2s linear infinite}
+.ic-fast .ln:nth-of-type(2){animation-delay:-.4s}.ic-fast .ln:nth-of-type(3){animation-delay:-.8s}
+.ic-qual .ck{stroke-dasharray:40;stroke-dashoffset:40;animation:icck 3.4s ease-in-out infinite}
+.ic-qual .st{transform-origin:center;transform-box:fill-box;animation:icstar 3.4s ease-in-out infinite}
+.ic-qual .st:nth-of-type(2){animation-delay:.35s}.ic-qual .st:nth-of-type(3){animation-delay:.7s}
+.ic-qual .tag{transform-origin:22px 22px;animation:icswing 3.4s ease-in-out infinite}
+.ic-team .pulse{animation:icrun 2.4s ease-in-out infinite}
+.ic-team .pulse:nth-of-type(2){animation-delay:-.6s}.ic-team .pulse:nth-of-type(3){animation-delay:-1.2s}.ic-team .pulse:nth-of-type(4){animation-delay:-1.8s}
+.ic-team .hub{transform-origin:40px 40px;animation:icbeat 2.4s ease-in-out infinite}
+@keyframes icspin{to{transform:rotate(360deg)}}
+@keyframes icflip{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.08) rotate(-4deg)}90%{transform:scale(1) rotate(2deg)}}
+@keyframes icdash{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes icck{0%,15%{stroke-dashoffset:40}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:40}}
+@keyframes icstar{0%,40%,100%{transform:scale(0);opacity:0}55%{transform:scale(1.25);opacity:1}75%{transform:scale(1);opacity:1}92%{transform:scale(.6);opacity:0}}
+@keyframes icswing{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+@keyframes icrun{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes icbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.fact .ic *{animation:none!important}.ic-qual .ck{stroke-dashoffset:0}.ic-qual .st{transform:none;opacity:1}.ic-team .pulse{display:none}}
+
 .words .w{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .words.on .w{opacity:1;transform:none}
 /* sample band */
@@ -230,6 +254,8 @@ a.mau{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 .contact a{color:#fff}
 footer{background:#2b1c1e;color:#cbb9a8;font-size:13px;text-align:center;padding:18px max(5vw,16px) 28px;border-top:1px solid #4a363a}
 @media(max-width:600px){.sticker{position:relative;right:auto;bottom:auto;margin:28px auto 0}.ba{aspect-ratio:3/4}.mock{font-size:13px;padding:12px}.orbit img{width:62px}}
+@media(max-width:900px){.hero{padding-top:142px}.orbit img{width:80px}.sticker{position:relative;right:auto;bottom:auto;margin:28px auto 0}}
+@media(max-width:700px){.hero{padding-top:118px}.orbit img{width:64px}}
 @media(prefers-reduced-motion:reduce){.orbit img{animation:none}.words .w{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 .pdp{margin-top:28px;background:#fff;color:#2e2e2e;border-radius:22px;box-shadow:0 18px 50px rgba(58,31,34,.14);overflow:hidden}
@@ -479,9 +505,9 @@ footer{background:#2b1c1e;color:#cbb9a8;font-size:13px;text-align:center;padding
     <h2 class="words" id="w1">Content that sells, delivered fast</h2>
     <p class="lead" style="margin-top:14px">We pair studio craft with AI production to give Kiosco retail-ready images, video and pages in days, not weeks, or even hours depending on the scope of the project, for a fraction of what a traditional agency charges. You get agency quality without agency timelines.</p>
     <div class="facts">
-      <div class="fact"><div class="n">Days, not weeks</div><p>A full image set for each product, sized and named to every retailer's spec and ready to upload. New flavors and new retailers never wait on content.</p></div>
-      <div class="fact"><div class="n">Retail-grade quality</div><p>Real pack art, accurate labels and nutrition panels, and served shots that make people hungry. Built to Walmart, Publix and Instacart image specs.</p></div>
-      <div class="fact"><div class="n">One team, every channel</div><p>Product photos, video, social, packaging and interactive pages from one studio in Doral, in English and Spanish, with one point of contact.</p></div>
+      <div class="fact"><svg class="ic ic-fast" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><line class="ln" x1="2" y1="30" x2="16" y2="30" stroke="var(--sky)" stroke-width="4"/><line class="ln" x1="4" y1="44" x2="16" y2="44" stroke="var(--sky)" stroke-width="4"/><line class="ln" x1="2" y1="58" x2="16" y2="58" stroke="var(--sky)" stroke-width="4"/><g class="cal"><rect x="20" y="14" width="44" height="54" rx="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/><path d="M20 26h44" stroke="var(--ink)" stroke-width="3.5"/><path d="M20 23V20a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v3z" fill="var(--pink)" stroke="none"/><line x1="31" y1="9" x2="31" y2="18" stroke="var(--ink)" stroke-width="3.5"/><line x1="53" y1="9" x2="53" y2="18" stroke="var(--ink)" stroke-width="3.5"/><circle cx="42" cy="47" r="14" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><g class="hand" style="transform-origin:42px 47px"><line x1="42" y1="47" x2="42" y2="37" stroke="var(--ink)" stroke-width="3.5"/></g><line x1="42" y1="47" x2="49" y2="47" stroke="var(--ink)" stroke-width="3"/><circle cx="42" cy="47" r="2.2" fill="var(--ink)"/></g></g></svg><div class="n">Days, not weeks</div><p>A full image set for each product, sized and named to every retailer's spec and ready to upload. New flavors and new retailers never wait on content.</p></div>
+      <div class="fact"><svg class="ic ic-qual" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="tag"><path d="M22 10h24l24 24-26 26-24-24z" fill="var(--pinkL)" stroke="var(--ink)" stroke-width="3.5"/><circle cx="32" cy="22" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path class="ck" d="M34 40l8 8 14-16" stroke="var(--mag)" stroke-width="5"/></g><path class="st" d="M66 8l2.6 5.4 5.4 2.6-5.4 2.6L66 24l-2.6-5.4L58 16l5.4-2.6z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><path class="st" d="M12 52l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><path class="st" d="M66 60l1.6 3.4 3.4 1.6-3.4 1.6L66 70l-1.6-3.4L61 65l3.4-1.6z" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/></g></svg><div class="n">Retail-grade quality</div><p>Real pack art, accurate labels and nutrition panels, and served shots that make people hungry. Built to Walmart, Publix and Instacart image specs.</p></div>
+      <div class="fact"><svg class="ic ic-team" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="2 5" opacity=".7"><path d="M40 40L14 14"/><path d="M40 40L66 14"/><path d="M40 40L14 66"/><path d="M40 40L66 66"/></g><circle class="pulse" cx="40" cy="40" r="3.6" fill="var(--mag)" style="--dx:-26px;--dy:-26px"/><circle class="pulse" cx="40" cy="40" r="3.6" fill="var(--mag)" style="--dx:26px;--dy:-26px"/><circle class="pulse" cx="40" cy="40" r="3.6" fill="var(--mag)" style="--dx:26px;--dy:26px"/><circle class="pulse" cx="40" cy="40" r="3.6" fill="var(--mag)" style="--dx:-26px;--dy:26px"/><rect x="5" y="4" width="18" height="18" rx="4" fill="var(--sky)" stroke="var(--ink)" stroke-width="3"/><path d="M11 9l7 4-7 4z" fill="var(--ink)" stroke="none"/><rect x="59" y="3" width="13" height="21" rx="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M5 60h18v14H5z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M9 60v-3a5 5 0 0 1 10 0v3" stroke="var(--ink)" stroke-width="3"/><rect x="56" y="58" width="20" height="15" rx="3" fill="var(--pinkL)" stroke="var(--ink)" stroke-width="3"/><path d="M60 65h12" stroke="var(--ink)" stroke-width="3"/><g class="hub"><circle cx="40" cy="40" r="11" fill="var(--pink)" stroke="var(--ink)" stroke-width="3.5"/><circle cx="40" cy="40" r="3.5" fill="var(--paper)" stroke="none"/></g></g></svg><div class="n">One team, every channel</div><p>Product photos, video, social, packaging and interactive pages from one studio in Doral, in English and Spanish, with one point of contact.</p></div>
     </div>
     <p style="margin-top:22px;text-align:center"><a class="btn" href="#hablemos">Book 15 minutes</a></p>
   </div>
@@ -554,6 +580,16 @@ footer{background:#2b1c1e;color:#cbb9a8;font-size:13px;text-align:center;padding
 const pouches=[['corn','Corn',4,9,-9],['yuca','Yuca',84,5,8],['plantain','Plantain',2,50,7],['chia','Chia',86,46,-7],['pandebono','Pandebono',11,78,5]];
 const orb=document.getElementById('orbit');
 orb.innerHTML=pouches.map(([f,n,x,y,r],i)=>`<img src="assets/p-${f}.webp" alt="" draggable="false" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${i*-1.2}s">`).join('');
+/* phones: pouches in a top row and beside the sticker, so they never sit on the text */
+const pImgs=[...orb.querySelectorAll('img')],stk=orb.parentElement.querySelector('.sticker');
+const place=()=>{if(orb.dataset.moved)return;const W=orb.clientWidth,H=orb.clientHeight;if(!W||!H)return;
+  if(W>900){pImgs.forEach((im,i)=>{im.style.left=pouches[i][2]+'%';im.style.top=pouches[i][3]+'%'});return}
+  const pw=pImgs[0].offsetWidth||64,ph=pImgs[0].offsetHeight||pw*1.25,m=Math.max(8,W*.05),T=14;
+  const sb=stk?{x:stk.offsetLeft,y:stk.offsetTop,w:stk.offsetWidth,h:stk.offsetHeight}:{x:W/2-52,y:H-150,w:104,h:104};
+  const by=sb.y+(sb.h-ph)/2,g=Math.min(28,W*.06);
+  const S=[[m,T+8],[sb.x-g-pw,by],[(W-pw)/2,T],[sb.x+sb.w+g,by],[W-m-pw,T+8]];
+  pImgs.forEach((im,i)=>{const [x,y]=S[i];im.style.left=x/W*100+'%';im.style.top=y/H*100+'%'})};
+place();addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
 const R=(a,b)=>a+Math.random()*(b-a),SPR={};
 for(const k of ['corn','yuca','plantain','chia','pandebono'])SPR[k]=[0,1,2].map(i=>{const im=new Image();im.decoding='async';im.src=`assets/pop/${k}-${i}.webp`;return im});
 const cv=document.getElementById('popfx'),g=cv.getContext('2d');let W=0,H=0;
@@ -577,7 +613,7 @@ orb.addEventListener('pointerdown',e=>{
   const p=e.target.closest('img');if(!p)return;
   e.preventDefault();p.setPointerCapture(e.pointerId);
   const R=orb.getBoundingClientRect(),B=p.getBoundingClientRect(),ox=e.clientX-B.left,oy=e.clientY-B.top;
-  p.classList.add('drag');p.style.zIndex=++zTop;
+  p.classList.add('drag');p.style.zIndex=++zTop;orb.dataset.moved=1;
   const t=(p.getAttribute('src').match(/p-(\w+)\./)||[])[1]||'corn';
   const mouth=()=>{const b=p.getBoundingClientRect(),c=cv.getBoundingClientRect();return[b.left-c.left+b.width/2,b.top-c.top+b.height*.12]};
   let lx=e.clientX,ly=e.clientY,acc=0;
