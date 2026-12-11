@@ -865,5 +865,18 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 fit();tick();if(document.fonts)document.fonts.ready.then(fit);
 })();
 </script>
+<script>
+/* Contador de visitas Dr.Graphic: anota una visita en la hoja de Google. ?me=1 marca tus propias visitas. */
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbzsaoDecuzniiqCiU4cJ4zzwRGOtGKlJlD56F7AsUSuL3toPvilgJGCtZh4mkOGVz65rQ/exec',P='kiosco',q=new URLSearchParams(location.search),s=localStorage,me=0,v;
+if(q.get('me')==='1'){s.setItem('drgMe','1')}else if(q.get('me')==='0'){s.removeItem('drgMe')}
+me=s.getItem('drgMe')==='1';
+v=s.getItem('drgVid');if(!v){v=Math.random().toString(36).slice(2,12);s.setItem('drgVid',v)}
+var src=q.get('src')||q.get('utm_source')||'';if(!src&&document.referrer){try{src=new URL(document.referrer).hostname}catch(e){}}
+function go(){var d={page:P,src:src||'directo',lang:document.documentElement.lang||'',dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'móvil':(/iPad|Tablet/i.test(navigator.userAgent)?'tableta':'computadora'),w:String(innerWidth),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),vid:v,me:me?1:0,ev:'abrió'};
+var b=JSON.stringify(d);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))){fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true})}}
+if(document.readyState==='complete'){setTimeout(go,300)}else{addEventListener('load',function(){setTimeout(go,300)})}
+}catch(e){}})();
+</script>
 </body>
 </html>
